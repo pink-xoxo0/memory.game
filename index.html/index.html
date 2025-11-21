@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Memory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Memory Card Game</h1>
+        
+        <div id="modeSelection" class="mode-selection">
+            <h2>Select Difficulty</h2>
+            <button class="mode-btn" onclick="startGame('easy')">Easy</button>
+            <button class="mode-btn" onclick="startGame('medium')">Medium</button>
+            <button class="mode-btn" onclick="startGame('hard')">Hard</button>
+        </div>
+
+        <div id="gameScreen" class="game-screen hidden">
+            <div class="game-info">
+                <div class="info-item">
+                    <span class="label">Time:</span>
+                    <span id="timer" class="value">0</span>s
+                </div>
+                <div class="info-item">
+                    <span class="label">Moves:</span>
+                    <span id="moves" class="value">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Pairs:</span>
+                    <span id="pairs" class="value">0</span>/<span id="totalPairs" class="value">0</span>
+                </div>
+            </div>
+
+            <div id="gameBoard" class="game-board"></div>
+
+            <div class="game-controls">
+                <button class="control-btn" onclick="resetGame()">Restart</button>
+                <button class="control-btn" onclick="backToMenu()">Menu</button>
+            </div>
+        </div>
+
+        <div id="gameOverScreen" class="game-over-screen hidden">
+            <h2 id="gameOverTitle">Game Over!</h2>
+            <p id="gameOverMessage"></p>
+            <div class="game-over-stats">
+                <p>Moves: <span id="finalMoves"></span></p>
+                <p>Pairs Matched: <span id="finalPairs"></span></p>
+            </div>
+            <div class="game-controls">
+                <button class="control-btn" onclick="resetGame()">Play Again</button>
+                <button class="control-btn" onclick="backToMenu()">Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
